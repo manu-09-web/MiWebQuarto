@@ -193,6 +193,17 @@ a.md-card { display: block; text-decoration: none; color: inherit; &:hover { tra
   strong { font-size: 1.8rem; line-height: 1; letter-spacing: -0.03em; color: $ink; }
   span { font-size: .85rem; color: $soft; }
 }
+// Filas de certificados: fecha | medalla y nombre | institución a la derecha
+.md-row.md-row-cert {
+  grid-template-columns: 5.5rem 1fr auto; border-radius: 12px; transition: background .25s, padding .25s;
+  &:hover { background: linear-gradient(90deg, rgba($surface-2, .6), transparent); padding-left: 1rem; padding-right: 1rem; }
+  .md-row-title { font-size: 1.05rem; }
+}
+// Institución como etiqueta (pastilla) alineada a la derecha
+.md-inst {
+  justify-self: end; text-align: right; font-family: $font-family-monospace; font-size: .74rem; color: $accent;
+  padding: .3rem .75rem; border-radius: 999px; background: rgba($accent, .08); border: 1px solid rgba($accent, .22);
+}
 // Ícono de medalla junto a cada certificado
 .md-cert {
   display: flex; gap: .9rem; align-items: flex-start;
@@ -398,6 +409,8 @@ div.sourceCode {
   .md-row { grid-template-columns: 1fr auto; row-gap: .3rem; }
   .md-row-date { grid-column: 1 / -1; }
   .md-row-thumb { display: none; }
+  .md-row.md-row-cert { grid-template-columns: 1fr; }
+  .md-inst { justify-self: start; margin-left: calc(34px + .9rem); }
   .md-searchbox kbd { display: none; }
 }
 
@@ -415,7 +428,7 @@ div.sourceCode {
 @keyframes md-bajar { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
 // Foto con marcas de corte y etiqueta flotante
-.md-foto { position: relative; }
+.md-foto { position: relative; width: fit-content; }
 .md-corte { position: absolute; width: 16px; height: 16px; border: 0 solid $accent; opacity: .7; }
 .md-corte-1 { top: -14px; left: -14px; border-width: 1px 0 0 1px; }
 .md-corte-2 { top: -14px; right: -14px; border-width: 1px 1px 0 0; }
@@ -465,7 +478,7 @@ div.sourceCode {
 .md-revelar.is-visible { opacity: 1; transform: none; }
 
 @media (max-width: 820px) {
-  .md-etiqueta-flotante { left: 50%; transform: translateX(-50%) rotate(-3deg); bottom: -1.2rem; animation: none; }
+  .md-etiqueta-flotante { left: -.8rem; bottom: -1.2rem; }
   #contacto::before { display: none; }
 }
 // Si la persona pidió menos movimiento, se apagan las animaciones
