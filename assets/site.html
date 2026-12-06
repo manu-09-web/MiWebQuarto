@@ -104,4 +104,26 @@ document.querySelectorAll("div.sourceCode").forEach(function (box) {
     btn.classList.toggle("is-visible", window.scrollY > window.innerHeight);
   }, { passive: true });
 })();
+
+// ---------- Aparecer al bajar ----------
+// Cada tarjeta, imagen y fila aparece suave cuando entra en pantalla
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var piezas = document.querySelectorAll(".md-landing .md-card, .md-landing .md-langs li, .md-landing .md-shot, .md-landing .md-row, .md-landing .md-role li");
+  var observador = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add("is-visible");
+        observador.unobserve(e.target);
+        // quita el retraso para que el hover responda al instante
+        setTimeout(function () { e.target.style.transitionDelay = ""; }, 900);
+      }
+    });
+  }, { threshold: 0.15 });
+  piezas.forEach(function (el, i) {
+    el.classList.add("md-revelar");
+    el.style.transitionDelay = (i % 4) * 70 + "ms";   // un pequeño escalonado
+    observador.observe(el);
+  });
+})();
 </script>
